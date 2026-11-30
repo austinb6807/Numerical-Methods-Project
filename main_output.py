@@ -50,6 +50,26 @@ plt.show()
 
 
 
+x = np.ravel(euler_steps).astype(float)
+T = np.asarray(euler_temps, dtype=float)[:, 0]
+assert x.shape == T.shape, f"steps {x.shape} vs temps {T.shape}"
+
+fig2, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 5), sharex=True, layout='constrained',
+                                gridspec_kw={"height_ratios": [1, 3]})
+
+# pcolormesh puts each color exactly at its x value (works for uneven steps too)
+im = ax1.pcolormesh(x, [0, 1], np.vstack([T, T]),
+                    cmap="coolwarm", vmin=T.min(), vmax=T.max())
+ax1.set_yticks([])
+ax1.set_title("Temperature along pipe (forward Euler)")
+fig2.colorbar(im, ax=[ax1, ax2], label="T [K]")
+
+ax2.plot(x, T)
+ax2.set_xlabel("x [m]")
+ax2.set_ylabel("T [K]")
+ax2.grid(True)
+
+plt.show()
 
 
 

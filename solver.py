@@ -43,6 +43,9 @@ def euler(f, t0, h, y0, time):
         dydt = np.array(f(tlist[i - 1], y[i - 1]))
         y[i, :] = y[i - 1, :] + dydt * h
 
+        if np.floor(i) % 1000 == 0:
+            print(f"Iteration {i}...")
+
     return tlist, y
 
 

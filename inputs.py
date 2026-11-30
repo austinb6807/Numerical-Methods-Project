@@ -17,8 +17,8 @@ This file includes all the inputs
     x: iteration position, starts a 0
     step_size: Step size (also denoted as h)
 
-
 """
+
 
 # Inputs that can be modified for each sim configuration
 hi = 1000           # W/m^2-K; currently estimated
@@ -30,8 +30,8 @@ mdot = 4            # kg/s
 cp = 4184           # J/kg-K
 T_f = 350           # K
 T_am =  298.15      # K
-pipe_length = 100     # m
-step_size = 0.01    # m
+pipe_length = 10000     # m
+step_size = 0.1    # m
 
 
 
