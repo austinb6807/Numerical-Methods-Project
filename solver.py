@@ -43,8 +43,8 @@ def euler(f, t0, h, y0, time):
         dydt = np.array(f(tlist[i - 1], y[i - 1]))
         y[i, :] = y[i - 1, :] + dydt * h
 
-        if np.floor(i) % 1000 == 0:
-            print(f"Iteration {i}...")
+    print(f"Euler computations: {i}")
+
 
     return tlist, y
 
@@ -65,6 +65,11 @@ def improved_euler(f, t0, h, y0, time):
         dydt2 = np.array(f(tlist[i], y[i]))
         dydt = (dydt1 + dydt2)/2
         y[i, :] = y[i-1] + dydt*h
+
+    print(f"Improved Euler computations: {i * 2}")
+
+
+
     return tlist, y
 
 
@@ -89,6 +94,8 @@ def runge_kutta(f, t0, h , y0, time):
         k4 = np.array(f(t_prev +h, y_prev + h*k3))
 
         y[ii, :] = y_prev + (h/6)*(k1 +2*k2 + 2*k3 +k4)
+
+    print(f"RK4 computations: {ii * 4}")
 
     return tlist, y
 
