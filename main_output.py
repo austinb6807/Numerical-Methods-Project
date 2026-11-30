@@ -13,11 +13,11 @@ rk4_steps, rk4_temps = pipe_iterate(runge_kutta, step_size, pipe_length, hi, ho,
 
 exact_solution = T_am + (T_f - T_am) * np.e**(-pipe_length/(mdot * cp * R_tot))
 
-fig, axes = plt.subplots(3, 1, figsize=(8, 12), sharex=True, layout='constrained')
-for ax in axes:
-    ax.ticklabel_format(axis='y', useOffset=False, style='plain')
+#, axes = plt.subplots(3, 1, figsize=(8, 12), sharex=True, layout='constrained')
+#for ax in axes:
+#    ax.ticklabel_format(axis='y', useOffset=False, style='plain')
 
-
+fig, axes = plt.subplots(3, 1, figsize=(8, 12), sharex=True)
 print(f"Exact final temp: {exact_solution:.6f}")
 print(f"Euler final temp: {euler_temps[-1, 0]:.6f}")
 print(f"Improved Euler final temp: {meuler_temps[-1, 0]:.6f}")
@@ -61,7 +61,7 @@ fig2, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 5), sharex=True, layout='const
 im = ax1.pcolormesh(x, [0, 1], np.vstack([T, T]),
                     cmap="coolwarm", vmin=T.min(), vmax=T.max())
 ax1.set_yticks([])
-ax1.set_title("Temperature along pipe (forward Euler)")
+ax1.set_title("Temperature along pipe")
 fig2.colorbar(im, ax=[ax1, ax2], label="T [K]")
 
 ax2.plot(x, T)
