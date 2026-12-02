@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 from inputs import Di, Do, T_am, T_f, cp, hi, ho, kw, mdot, pipe_length
 from solver import euler, improved_euler, runge_kutta
@@ -43,14 +44,19 @@ def compare_step_size(method, h, slopes_per_step):
 
 def find_step_sizes():
     print(f"Step size and slope evaluations (error tolerance: {ERROR_TOLERANCE} K)")
+    graph_data = []
 
     for name, method, slopes_per_step in METHODS:
         h = INITIAL_STEP_SIZE
+        step_sizes = []
+        errors = []
 
         for _ in range(MAX_REFINEMENTS):
             error, actual_h, slope_evaluations = compare_step_size(
                 method, h, slopes_per_step
             )
+            step_sizes.append(actual_h)
+            errors.append(error)
 
             if error <= ERROR_TOLERANCE:
                 print(f"{name}: step size h = {actual_h:g} m, slope evaluations = {slope_evaluations}")
@@ -59,6 +65,19 @@ def find_step_sizes():
             h = h / 2
         else:
             print(f"{name}: no passing step size found")
+
+        graph_data.append((name, step_sizes, errors))
+
+    for name, step_sizes, errors in graph_data:
+        plt.loglog(step_sizes, errors, marker="o", label=name)
+
+    plt.axhline(ERROR_TOLERANCE, color="black", linestyle="--", label="Error tolerance")
+    plt.xlabel("Step size h (m)")
+    plt.ylabel("Maximum error (K)")
+    plt.title("Step Size vs. Error")
+    plt.legend()
+    plt.grid(True, which="both", alpha=0.3)
+    plt.show()
 
 
 if __name__ == "__main__":
