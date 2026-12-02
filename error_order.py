@@ -5,7 +5,7 @@ from pipe_iterate import pipe_iterate
 from inputs import *
 
 R_tot = 1 / (hi * np.pi * Di) + np.log(Do / Di) / (2 * np.pi * kw) + 1 / (ho * np.pi * Do)
-
+pipe_length = 100 # m
 
 #log-log analysis of pipe temperature fluid flow 
 
@@ -20,7 +20,7 @@ def exact_solution(l):
 #create arrays for nuermical and analytical solution
 errors_e = []
 for h in h_list_e:
-    euler_steps, euler_temps = pipe_iterate(euler, h, pipe_length, mdot, cp, T_f, T_am, R_tot)
+    euler_steps, euler_temps = pipe_iterate(euler, h, pipe_length, 0, 0, 0, 0 , kw, mdot, cp, T_f, T_am, R_tot)
     temps_actual = np.array([exact_solution(ti) for ti in euler_steps])
 
     #compute error
@@ -36,7 +36,7 @@ print(f"Slope Euler: {slope_e:.4f}")
 def method_errors(method, h_list):
     errors = []
     for h in h_list:
-        positions, temperatures = pipe_iterate(method, h, pipe_length, mdot, cp, T_f, T_am, R_tot)
+        positions, temperatures = pipe_iterate(method, h, pipe_length, 0, 0, 0, 0, kw ,mdot, cp, T_f, T_am, R_tot)
         temperatures_actual = exact_solution(positions)
         errors.append(np.max(np.abs(temperatures_actual - temperatures[:, 0])))
     return np.array(errors)
@@ -88,7 +88,7 @@ for h in h_list_rk:
     # one extra sample so every refinement includes the same final position.
     solver_stop = np.nextafter(rk_analysis_length + h, np.inf)
     positions, temperatures = pipe_iterate(
-        runge_kutta, h, solver_stop, mdot, cp, T_f, T_am, R_tot
+        runge_kutta, h, solver_stop, 0, 0, 0, 0, kw,mdot, cp, T_f, T_am, R_tot
     )
     errors_rk.append(np.max(np.abs(exact_solution(positions) - temperatures[:, 0])))
 errors_rk = np.array(errors_rk)
